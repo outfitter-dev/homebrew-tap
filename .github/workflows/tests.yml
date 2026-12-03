@@ -98,8 +98,8 @@ jobs:
         run: |
           # Keep the version and official archive checksum together. Homebrew only
           # accepts a system ShellCheck matching its formula; drift must fail here.
-          version="0.11.0"
-          sha256="c2c15e08df0e8fbc374c335b230a7ee958c313fa5714817a59aa59f1aa594f51"
+          version="0.12.0"
+          sha256="5d7d970bb3b1f4bbc085bb832931732628969873df9e13678cd0204ab540fc65"
           formula_version="$(brew info --json=v2 shellcheck | jq -r '.formulae[0].versions.stable')"
           if [[ "$formula_version" != "$version" ]]; then
             echo "Update the Intel ShellCheck version and checksum to match Homebrew $formula_version" >&2
