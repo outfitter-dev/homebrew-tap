@@ -18,14 +18,14 @@ class Ropes < Formula
   on_macos do
     depends_on arch: :arm64
 
-    on_arm do
-      depends_on "rumdl" => :test
+    # Keep the smoke test on the engine range supported by this Ropes release.
+    resource "rumdl-test" do
+      url "https://github.com/rvben/rumdl/releases/download/v0.3.5/rumdl-v0.3.5-aarch64-apple-darwin.tar.gz"
+      sha256 "7caeb6c0264970479c0c0185c936463255b7b6048e675a647dfbebab337f91fe"
     end
   end
 
   on_linux do
-    depends_on "rumdl" => :test
-
     on_arm do
       url "https://github.com/outfitter-dev/ropes/releases/download/v0.2.0/ropes-0.2.0-linux-arm64.tar.gz"
       sha256 "a55e4154048e214921e25fed298659b0f7a445aee68f9bb429b77ada505e681a"
@@ -35,6 +35,17 @@ class Ropes < Formula
       sha256 "041938afca178ae6443a7397d3d529aafe0dfefea9c22feb50feb39a29a9d63a"
       depends_on LinuxX64Sse42Requirement
     end
+
+    resource "rumdl-test" do
+      on_arm do
+        url "https://github.com/rvben/rumdl/releases/download/v0.3.5/rumdl-v0.3.5-aarch64-unknown-linux-gnu.tar.gz"
+        sha256 "3adec6780fe6e2295d634ff06601104e3e775005cdf98dd19b1817711f801502"
+      end
+      on_intel do
+        url "https://github.com/rvben/rumdl/releases/download/v0.3.5/rumdl-v0.3.5-x86_64-unknown-linux-gnu.tar.gz"
+        sha256 "1f7f569ce1978ec1ed21528234d01c9bd2041ed7265d2677f4d845177114f452"
+      end
+    end
   end
 
   def install
@@ -42,7 +53,8 @@ class Ropes < Formula
   end
 
   test do
-    ENV["PATH"] = [formula_opt_bin("rumdl"), "/usr/bin", "/bin"].join(File::PATH_SEPARATOR)
+    resource("rumdl-test").stage(testpath/"tools")
+    ENV["PATH"] = [testpath/"tools", "/usr/bin", "/bin"].join(File::PATH_SEPARATOR)
     refute Utils.which("bun")
     assert_equal "rope #{version} (binary)", shell_output("#{bin}/rope --version").strip
 
