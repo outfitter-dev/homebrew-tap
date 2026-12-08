@@ -15,6 +15,13 @@ class Ropes < Formula
   sha256 "6a7708b5c5dee40513e4f848639e8b23b24afa6c0bc99050ff58d22adcf50603"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/outfitter-dev/homebrew-tap/releases/download/ropes-0.2.0"
+    sha256                               arm64_tahoe:  "e892ff2178af82206a54f978bb0369a078e65ec56c8b5fa7228d453b22e5e956"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "50c4ed710a71843bf8d10a29a9734777739a36a9a5ddb9c269093dbc1552803d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "c790fff5e2034a522fd439de2ee20e544badad40b320cc3520afd14145ef22e4"
+  end
+
   on_macos do
     depends_on arch: :arm64
 
