@@ -12,7 +12,6 @@ class Ropes < Formula
   desc "Repository quality checks, tool configuration, and shared presets"
   homepage "https://github.com/outfitter-dev/ropes"
   url "https://github.com/outfitter-dev/ropes/releases/download/v0.2.0/ropes-0.2.0-darwin-arm64.tar.gz"
-  version "0.2.0"
   sha256 "6a7708b5c5dee40513e4f848639e8b23b24afa6c0bc99050ff58d22adcf50603"
   license "MIT"
 
