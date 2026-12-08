@@ -11,17 +11,10 @@ class Ropes < Formula
 
   desc "Repository quality checks, tool configuration, and shared presets"
   homepage "https://github.com/outfitter-dev/ropes"
-  url "https://github.com/outfitter-dev/ropes/releases/download/v0.1.0-canary.4/ropes-0.1.0-canary.4-darwin-arm64.tar.gz"
-  version "0.1.0-canary.4"
-  sha256 "30366f3d1cec02ca62d1dac8543980c253a67a2c31b17ae3a95ddf7d8427d704"
+  url "https://github.com/outfitter-dev/ropes/releases/download/v0.2.0/ropes-0.2.0-darwin-arm64.tar.gz"
+  version "0.2.0"
+  sha256 "6a7708b5c5dee40513e4f848639e8b23b24afa6c0bc99050ff58d22adcf50603"
   license "MIT"
-
-  bottle do
-    root_url "https://github.com/outfitter-dev/homebrew-tap/releases/download/ropes-0.1.0-canary.4"
-    sha256                               arm64_tahoe:  "87be42d29b24313501a1d58239bf3487eb89a1eb862f76e9cb316baa38da65e3"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "bdbebb5429a5e4e38642734fae99f5af5afcdb897f0d4871c51a4dbb953e23b0"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "43140fbd3b377c67f8ccce0ac416d96d328e319f3e8f1cd2646241414e1daa34"
-  end
 
   on_macos do
     depends_on arch: :arm64
@@ -35,12 +28,12 @@ class Ropes < Formula
     depends_on "rumdl" => :test
 
     on_arm do
-      url "https://github.com/outfitter-dev/ropes/releases/download/v0.1.0-canary.4/ropes-0.1.0-canary.4-linux-arm64.tar.gz"
-      sha256 "3b41f7211e79bcfb190213bf81046685223bea911f7edd39086749f82ee348f1"
+      url "https://github.com/outfitter-dev/ropes/releases/download/v0.2.0/ropes-0.2.0-linux-arm64.tar.gz"
+      sha256 "a55e4154048e214921e25fed298659b0f7a445aee68f9bb429b77ada505e681a"
     end
     on_intel do
-      url "https://github.com/outfitter-dev/ropes/releases/download/v0.1.0-canary.4/ropes-0.1.0-canary.4-linux-x64.tar.gz"
-      sha256 "4081564a29daadc0dbc13d65834a647554c433cda3cdcfc130a1e105e01ec406"
+      url "https://github.com/outfitter-dev/ropes/releases/download/v0.2.0/ropes-0.2.0-linux-x64.tar.gz"
+      sha256 "041938afca178ae6443a7397d3d529aafe0dfefea9c22feb50feb39a29a9d63a"
       depends_on LinuxX64Sse42Requirement
     end
   end
