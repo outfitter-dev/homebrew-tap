@@ -3,36 +3,29 @@ class Dispatch < Formula
   homepage "https://github.com/outfitter-dev/dispatch"
   license "MIT"
 
-  bottle do
-    root_url "https://github.com/outfitter-dev/homebrew-tap/releases/download/dispatch-0.14.1"
-    sha256 cellar: :any,                 arm64_tahoe:  "b284af7b489fdc338a67b215556bae8d4b6a04891580c6e24ed96437af996b38"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "45e2ede3e8291bf95881a437978fd01130e53c810371b9494dbca352dce84bf4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "31c150313ed25e3291dfad808a5f2b0cd55457968003fa7462825d6e61e68d7a"
-  end
-
   depends_on "bun"
 
   on_macos do
     depends_on "coreutils"
 
     on_arm do
-      url "https://github.com/outfitter-dev/dispatch/releases/download/v0.14.1/dispatch-v0.14.1-darwin-arm64.tar.gz"
-      sha256 "c458e4001cae4c959965df63c5e8b3bf2efc6d9ae7fe951696e0887177499573"
+      url "https://github.com/outfitter-dev/dispatch/releases/download/v0.14.2/dispatch-v0.14.2-darwin-arm64.tar.gz"
+      sha256 "94867d57b9a1c6469732b6a0ea9b13a6c154fe575bb55aca8be3c0f68aa1a0a2"
     end
     on_intel do
-      url "https://github.com/outfitter-dev/dispatch/releases/download/v0.14.1/dispatch-v0.14.1-darwin-x64.tar.gz"
-      sha256 "657c1ee65b5c5a08d2285a30bdda8da2a38de310a5ec8fbd996ce90638a00ade"
+      url "https://github.com/outfitter-dev/dispatch/releases/download/v0.14.2/dispatch-v0.14.2-darwin-x64.tar.gz"
+      sha256 "bacca7d3d5dac3186272c9003c2e67a6507ee284208526478a65ed84e969b923"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/outfitter-dev/dispatch/releases/download/v0.14.1/dispatch-v0.14.1-linux-arm64.tar.gz"
-      sha256 "73cd55c9cbc02758067b730437a39dd9bcfa02e4b709fd64e21fe8276a0c0fee"
+      url "https://github.com/outfitter-dev/dispatch/releases/download/v0.14.2/dispatch-v0.14.2-linux-arm64.tar.gz"
+      sha256 "25b201fe7d56d503cedde866d92cb9994dae4e3a23b6f4bb8bbc1f8380ad70b1"
     end
     on_intel do
-      url "https://github.com/outfitter-dev/dispatch/releases/download/v0.14.1/dispatch-v0.14.1-linux-x64.tar.gz"
-      sha256 "6de5dec2c8795296da2eb2546e9e4047ef839346d154724212c7c134807ad983"
+      url "https://github.com/outfitter-dev/dispatch/releases/download/v0.14.2/dispatch-v0.14.2-linux-x64.tar.gz"
+      sha256 "4f922d1e993984d8d557a06768584f73593c25fd5e1041a32ec71b0f82c8505d"
     end
   end
 
