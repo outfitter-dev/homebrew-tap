@@ -3,42 +3,34 @@ class Dispatch < Formula
   homepage "https://github.com/outfitter-dev/dispatch"
   license "MIT"
 
-  bottle do
-    root_url "https://github.com/outfitter-dev/homebrew-tap/releases/download/dispatch-0.14.0"
-    sha256 cellar: :any,                 arm64_tahoe:  "57e0ee301878a087d4859719d0ff456b6efdb995b37dd686d27107c05d3117cd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "2839edcadd02186a553794aeed326ac0929347af51a3ee708905b0efbcf56d83"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "5b597ea55ea9a7ef457f9965f2ced4b27eaa822e14fb11ee3ad95e251be1b666"
-  end
-
   depends_on "bun"
 
   on_macos do
     depends_on "coreutils"
 
     on_arm do
-      url "https://github.com/outfitter-dev/dispatch/releases/download/v0.14.0/dispatch-v0.14.0-darwin-arm64.tar.gz"
-      sha256 "02c98cabb2eb84a743da5f68279a9110c6076a2067083206ce90fcc25f32c97f"
+      url "https://github.com/outfitter-dev/dispatch/releases/download/v0.14.1/dispatch-v0.14.1-darwin-arm64.tar.gz"
+      sha256 "c458e4001cae4c959965df63c5e8b3bf2efc6d9ae7fe951696e0887177499573"
     end
     on_intel do
-      url "https://github.com/outfitter-dev/dispatch/releases/download/v0.14.0/dispatch-v0.14.0-darwin-x64.tar.gz"
-      sha256 "51b1b7334820de815df77a0fac5c3521f817775e42f3e059fcd5f54c0f564818"
+      url "https://github.com/outfitter-dev/dispatch/releases/download/v0.14.1/dispatch-v0.14.1-darwin-x64.tar.gz"
+      sha256 "657c1ee65b5c5a08d2285a30bdda8da2a38de310a5ec8fbd996ce90638a00ade"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/outfitter-dev/dispatch/releases/download/v0.14.0/dispatch-v0.14.0-linux-arm64.tar.gz"
-      sha256 "abc08fcc72486f7fbf703829249980dff9e9f1c46f2f5880f06916ab68d7d35a"
+      url "https://github.com/outfitter-dev/dispatch/releases/download/v0.14.1/dispatch-v0.14.1-linux-arm64.tar.gz"
+      sha256 "73cd55c9cbc02758067b730437a39dd9bcfa02e4b709fd64e21fe8276a0c0fee"
     end
     on_intel do
-      url "https://github.com/outfitter-dev/dispatch/releases/download/v0.14.0/dispatch-v0.14.0-linux-x64.tar.gz"
-      sha256 "4ba0adb1c6eb5dfdbe5e7ddca82bf9bd9696969cdd46e419ea7e2f42a1e29ae5"
+      url "https://github.com/outfitter-dev/dispatch/releases/download/v0.14.1/dispatch-v0.14.1-linux-x64.tar.gz"
+      sha256 "6de5dec2c8795296da2eb2546e9e4047ef839346d154724212c7c134807ad983"
     end
   end
 
   def install
     libexec.install Dir["*"]
-    rm_r(libexec.glob("node_modules/@oxc-parser/binding-linux-*-musl")) if OS.linux?
     bin.install_symlink libexec/"bin/dispatch"
   end
 
