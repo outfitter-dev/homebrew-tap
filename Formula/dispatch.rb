@@ -3,6 +3,13 @@ class Dispatch < Formula
   homepage "https://github.com/outfitter-dev/dispatch"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/outfitter-dev/homebrew-tap/releases/download/dispatch-0.14.2"
+    sha256 cellar: :any,                 arm64_tahoe:  "fbd328da3237cea568f140a2837f4e5c54c1d503ab547fa0f14debce02ed072d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "442276bee6fa6dcaef35bbeaa883b26475bda51a1fe4ab9391ad4a06fc62b029"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "5c549dbfeeee4716f40f102b97b4715d8a4f4cdff997e03f91fff6d00a528f87"
+  end
+
   depends_on "bun"
 
   on_macos do
