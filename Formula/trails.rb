@@ -5,6 +5,13 @@ class Trails < Formula
   # Keep this scheme after the reset from 1.0.0-beta to 0.2.0.
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/outfitter-dev/homebrew-tap/releases/download/trails-0.9.0"
+    sha256 cellar: :any,                 arm64_tahoe:  "f74f065ca3f0cc46b928accc8bf146a6790d7dcf811c10e0f5675c86592796dd"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "766b4889d8a65c796fb905ae412e4d9b445c2661a040f3bef56f4e92b962a881"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "dc37446885edea0a8c39119b6cd6fec756af3305e8e78a30e87dcc30f779f5bd"
+  end
+
   depends_on "bun"
 
   on_macos do
